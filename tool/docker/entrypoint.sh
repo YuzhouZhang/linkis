@@ -115,7 +115,10 @@ if [ -f "$LINKIS_PROPERTIES" ]; then
     grep -q "wds.linkis.bml.local.prefix" "$LINKIS_PROPERTIES" || echo "wds.linkis.bml.local.prefix=/opt/linkis/data/bml" >> "$LINKIS_PROPERTIES"
     grep -q "wds.linkis.governance.station.admin" "$LINKIS_PROPERTIES" || echo "wds.linkis.governance.station.admin=hadoop,admin" >> "$LINKIS_PROPERTIES"
     grep -q "wds.linkis.jobhistory.admin" "$LINKIS_PROPERTIES" || echo "wds.linkis.jobhistory.admin=hadoop,admin" >> "$LINKIS_PROPERTIES"
-    mkdir -p /opt/linkis/data/bml /tmp/linkis/logs /tmp/linkis/resultset /appcom/Install /data/dss/bml/hadoop/20260827 2>/dev/null || true
+    mkdir -p /opt/linkis/data/bml /tmp/linkis/logs /tmp/linkis/resultset /appcom/Install /appcom/tmp /data/dss/bml/hadoop/20260827 2>/dev/null || true
+    if [ -f "/opt/linkis/admin/linkis-ec-clear.sh" ]; then
+        sed -i 's|^ENGINECONN_ROOT_PATH=.*|ENGINECONN_ROOT_PATH=/appcom/tmp/|g' /opt/linkis/admin/linkis-ec-clear.sh 2>/dev/null || true
+    fi
     ln -sfn /opt/linkis /appcom/Install/LinkisInstall
     if [ -f "/opt/linkis/lib/linkis-engineconn-plugins/trino/dist/371/lib.zip" ]; then
         cp -n /opt/linkis/lib/linkis-engineconn-plugins/trino/dist/371/lib.zip /data/dss/bml/hadoop/20260827/30836318-f3fb-491c-9bc9-ac4a3c379f6d 2>/dev/null || true

@@ -70,6 +70,8 @@ COPY init_trino_metadata.sql ${LINKIS_HOME}/conf/init_trino_metadata.sql
 RUN mkdir -p ${LINKIS_LOG_DIR} \
     && mkdir -p /etc/linkis-conf \
     && mkdir -p /data/dss/bml/hadoop/20260827 \
+    && mkdir -p /appcom/tmp \
+    && sed -i 's|^ENGINECONN_ROOT_PATH=.*|ENGINECONN_ROOT_PATH=/appcom/tmp/|g' ${LINKIS_HOME}/admin/linkis-ec-clear.sh \
     && cp -rn ${LINKIS_HOME}/conf/* /etc/linkis-conf/ 2>/dev/null || true \
     && chown -R hadoop:hadoop ${LINKIS_HOME} /etc/linkis-conf /appcom /home/hadoop /data \
     && chmod -R 775 ${LINKIS_HOME} /etc/linkis-conf /appcom /home/hadoop /data \
